@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Andhika Octavian – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a12;
+      --surface: #121218;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.15);
+      --accent: #00d9ff;
+      --accent2: #ff006e;
+      --text: #ffffff;
+      --muted: #b0b0c8;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: .4;
+    }
+
+    /* ── Ambient blobs ── */
+    .blob {
+      position: fixed; border-radius: 50%;
+      filter: blur(120px); opacity: .12;
+      pointer-events: none; z-index: 0;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; animation-duration: 20s; opacity: 0.2; }
+    .blob-2 { width: 500px; height: 500px; background: var(--accent2); bottom: -150px; right: -150px; animation-duration: 25s; opacity: 0.2; }
+
+    @keyframes drift { to { transform: translate(40px, 30px) scale(1.05); } }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(10,10,18,.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,217,255,0.2);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      letter-spacing: .05em; color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; letter-spacing: .04em;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Sections ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 10vw 80px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .75rem; font-weight: 500; letter-spacing: .12em;
+      color: var(--accent); text-transform: uppercase;
+      border: 1px solid rgba(0,217,255,.5);
+      background: rgba(0,217,255,0.08);
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 32px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800; line-height: 1;
+      letter-spacing: -.02em;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero-name em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted); font-weight: 300; max-width: 520px; line-height: 1.7;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 100px;
+      font-size: .9rem; font-weight: 500; cursor: pointer;
+      text-decoration: none; transition: all .25s;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0d0d0f;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: #00f0ff; color: #0a0a12; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,217,255,.4); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.2); transform: translateY(-2px); }
+
+    .hero-contacts {
+      margin-top: 60px; display: flex; gap: 24px; flex-wrap: wrap;
+      animation: fadeUp .8s .4s ease both;
+    }
+    .contact-chip {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--muted); font-size: .8rem;
+      text-decoration: none; transition: color .25s;
+    }
+    .contact-chip svg { width: 14px; height: 14px; opacity: .6; }
+    .contact-chip:hover { color: var(--text); }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── Divider ── */
+    .section-divider {
+      height: 1px; background: var(--border);
+      margin: 0 10vw;
+    }
+
+    /* ── Generic section container ── */
+    .container { padding: 100px 10vw; }
+
+    .section-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 56px; display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* ── About ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-text h2 {
+      font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 20px;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; font-weight: 300; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px;
+      transition: border-color .25s, transform .25s;
+    }
+    .stat-card:hover { border-color: rgba(0,217,255,.5); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,217,255,.15); }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: 2.4rem;
+      font-weight: 800; color: var(--accent);
+    }
+    .stat-desc { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── Timeline (Pengalaman) ── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 48px;
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .timeline-item.visible { opacity:1; transform:translateX(0); }
+    .timeline-dot {
+      position: absolute; left: -33px; top: 6px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 3px rgba(0,217,255,.25), 0 0 8px rgba(0,217,255,.4);
+    }
+    .timeline-period {
+      font-size: .72rem; font-weight: 500; letter-spacing: .08em;
+      color: var(--accent2); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .timeline-role {
+      font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .timeline-org { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
+    .timeline-points { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .timeline-points li {
+      display: flex; gap: 10px; font-size: .88rem;
+      color: var(--muted); line-height: 1.6; font-weight: 300;
+    }
+    .timeline-points li::before {
+      content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ── Education ── */
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px 40px;
+      display: flex; align-items: center; gap: 40px;
+      transition: border-color .3s, transform .3s;
+    }
+    .edu-card:hover { border-color: rgba(0,217,255,.5); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,217,255,.15); }
+    .edu-icon {
+      width: 60px; height: 60px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0,217,255,.2), rgba(255,0,110,.15));
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 1.6rem;
+    }
+    .edu-info h3 {
+      font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
+    }
+    .edu-info p { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+    .edu-badge {
+      margin-left: auto; background: rgba(0,217,255,.12);
+      border: 1px solid rgba(0,217,255,.4);
+      color: var(--accent); font-size: .78rem; font-weight: 600;
+      padding: 8px 18px; border-radius: 100px; white-space: nowrap;
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ── Pelatihan ── */
+    .training-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+    }
+    .training-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px 24px;
+      display: flex; align-items: flex-start; gap: 14px;
+      transition: border-color .25s, transform .25s;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .5s ease, transform .5s ease, border-color .25s, box-shadow .25s;
+    }
+    .training-card.visible { opacity:1; transform:translateY(0); }
+    .training-card:hover { border-color: rgba(255,0,110,.4); box-shadow: 0 8px 32px rgba(255,0,110,.2); }
+    .training-icon {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255,0,110,.2), rgba(0,217,255,.15));
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .training-card h4 { font-size: .88rem; font-weight: 500; line-height: 1.4; }
+    .training-card span { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+    }
+    .skill-pill {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+      font-size: .85rem; color: var(--muted);
+      display: flex; align-items: center; gap: 10px;
+      transition: all .25s;
+    }
+    .skill-pill:hover { color: var(--text); border-color: rgba(0,217,255,.5); background: rgba(0,217,255,.1); }
+    .skill-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; box-shadow: 0 0 6px rgba(255,0,110,.6); }
+
+    /* ── Contact ── */
+    #contact .container { text-align: center; }
+    #contact h2 {
+      font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800; margin-bottom: 16px;
+    }
+    #contact p { color: var(--muted); max-width: 480px; margin: 0 auto 44px; line-height: 1.7; }
+    .contact-links {
+      display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px; border-radius: 12px;
+      font-size: .88rem; font-weight: 500; text-decoration: none;
+      border: 1px solid var(--border); color: var(--text);
+      transition: all .25s;
+    }
+    .contact-btn:hover { border-color: rgba(255,255,255,.2); transform: translateY(-3px); background: var(--card); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 32px; color: var(--muted);
+      font-size: .78rem; border-top: 1px solid var(--border);
+      position: relative; z-index: 1;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 6vw 60px; }
+      .container { padding: 70px 6vw; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .edu-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .edu-badge { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AO.</div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#education">Pendidikan</a></li>
+    <li><a href="#training">Pelatihan</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag"><span></span> Tersedia untuk Magang</div>
+  <h1 class="hero-name">Andhika<br/><em>Octavian</em></h1>
+  <p class="hero-sub">
+    Mahasiswa D4 Teknologi Rekayasa Otomasi Universitas Diponegoro dengan fokus pada otomasi industri, sistem kontrol, dan instrumentasi.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Hubungi Saya →</a>
+    <a href="#experience" class="btn btn-outline">Lihat Pengalaman</a>
+  </div>
+  <div class="hero-contacts">
+    <a class="contact-chip" href="tel:0895391452282">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      0895391452282
+    </a>
+    <a class="contact-chip" href="mailto:andhikaoctavian7@gmail.com">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      andhikaoctavian7@gmail.com
+    </a>
+    <a class="contact-chip" href="https://linkedin.com/in/andhikaoctavian23" target="_blank">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      linkedin.com/in/andhikaoctavian23
+    </a>
+    <a class="contact-chip" href="#">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Semarang, Indonesia
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Tentang Saya</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Mahasiswa Teknik<br/>yang Antusias.</h2>
+        <p>
+          Saat ini menempuh studi D4 Teknologi Rekayasa Otomasi di Universitas Diponegoro (Semester 6). Memiliki minat mendalam pada bidang otomasi industri, sistem kontrol, dan instrumentasi. Aktif berkontribusi dalam organisasi kemahasiswaan sebagai wadah pengembangan diri di luar akademik.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3,54</div>
+          <div class="stat-desc">Indeks Prestasi Kumulatif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-desc">Semester Aktif</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-desc">Tahun Organisasi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-desc">Pelatihan Diikuti</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Pengalaman Organisasi</div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Mei 2025 – April 2026</div>
+        <div class="timeline-role">Staff Ahli Advokasi & Kesejahteraan Mahasiswa</div>
+        <div class="timeline-org">Himpunan Mahasiswa Teknologi Rekayasa Otomasi UNDIP · Semarang</div>
+        <ul class="timeline-points">
+          <li>Memberikan dukungan dan arahan kepada Staff Muda dalam pelaksanaan program kerja organisasi.</li>
+          <li>Membantu bidang Advokasi dan Kesejahteraan Mahasiswa dalam mengelola serta menindaklanjuti aspirasi mahasiswa.</li>
+          <li>Berkontribusi dalam koordinasi kegiatan organisasi serta membantu evaluasi program kerja.</li>
+          <li>Mendukung komunikasi antara pengurus himpunan dan mahasiswa terkait kegiatan kemahasiswaan.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Mei 2024 – Mei 2025</div>
+        <div class="timeline-role">Staff Muda Advokasi & Kesejahteraan Mahasiswa</div>
+        <div class="timeline-org">Himpunan Mahasiswa Teknologi Rekayasa Otomasi UNDIP · Semarang</div>
+        <ul class="timeline-points">
+          <li>Menjadi penghubung antara mahasiswa dengan pihak program studi dalam menyampaikan aspirasi, masukan, serta permasalahan akademik maupun non-akademik.</li>
+          <li>Berkoordinasi dengan pengurus himpunan dan pihak program studi untuk membantu penyelesaian permasalahan mahasiswa.</li>
+          <li>Mengumpulkan dan mengelola aspirasi mahasiswa terkait kegiatan akademik, fasilitas, dan kesejahteraan mahasiswa.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Pendidikan</div>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <h3>Universitas Diponegoro</h3>
+        <p>D4 Teknologi Rekayasa Otomasi &nbsp;·&nbsp; 2023 – Sekarang &nbsp;·&nbsp; Semarang, Indonesia</p>
+      </div>
+      <div class="edu-badge">IPK 3,54</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="container">
+    <div class="section-label">Pelatihan</div>
+    <div class="training-grid">
+      <div class="training-card">
+        <div class="training-icon">🎯</div>
+        <div>
+          <h4>Pendidikan Karakter TRA 2023</h4>
+          <span>Teknologi Rekayasa Otomasi UNDIP</span>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="training-icon">🏛️</div>
+        <div>
+          <h4>Pendidikan Karakter Universitas Diponegoro 2023</h4>
+          <span>Universitas Diponegoro</span>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="training-icon">🌱</div>
+        <div>
+          <h4>LKMMPD TRA 2023</h4>
+          <span>Teknologi Rekayasa Otomasi UNDIP</span>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="training-icon">🔬</div>
+        <div>
+          <h4>Research School TRA 2023</h4>
+          <span>Teknologi Rekayasa Otomasi UNDIP</span>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="training-icon">👑</div>
+        <div>
+          <h4>Leadership Training TRA 2023</h4>
+          <span>Teknologi Rekayasa Otomasi UNDIP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Kompetensi</div>
+    <div class="skills-grid">
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Otomasi Industri</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Sistem Kontrol</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Instrumentasi</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Advokasi Mahasiswa</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Koordinasi Tim</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Manajemen Program</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Komunikasi Organisasi</div>
+      <div class="skill-pill"><span class="skill-pill-dot"></span>Problem Solving</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Kontak</div>
+    <h2>Mari Terhubung 👋</h2>
+    <p>Terbuka untuk peluang magang di bidang otomasi industri, sistem kontrol, dan instrumentasi. Jangan ragu untuk menghubungi saya!</p>
+    <div class="contact-links">
+      <a class="contact-btn" href="mailto:andhikaoctavian7@gmail.com">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Saya
+      </a>
+      <a class="contact-btn" href="https://linkedin.com/in/andhikaoctavian23" target="_blank">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="contact-btn" href="tel:0895391452282">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Dibuat dengan ❤️ · <span>Andhika Octavian</span> · 2025
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .training-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
